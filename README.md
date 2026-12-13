@@ -35,7 +35,7 @@ A terminal demo is fine. Simulate every action. Never send messages, place order
 
 ## Optional Chief demo
 
-`chief.py` accepts a free-form rider question. Gemini receives the question and can request one local lookup, `get_my_shuttle`. Python binds that lookup to the organisation, login and clock from the demo session. It uses the same solver as the scored entry and formats the result locally. Ticket mail, dispatch records and notes from the dataset stay local. This terminal demo simulates a signed-in session using command-line options.
+`chief.py` accepts a free-form rider question. Gemini receives the question and selects tools for a general shuttle update, gate, route, departure, boarding pass, or saved note. Python binds the lookup to the organisation, login and clock from the demo session. It uses the same solver as the scored entry and formats the result locally. Ticket mail, dispatch records and notes from the dataset stay local. This terminal demo simulates a signed-in session.
 
 From this folder, run the local lookup without an API key.
 
@@ -50,3 +50,30 @@ python -B chief.py data/1000/shuttle --org TW --login mira.sen@tamarind.example 
 ```
 
 Live mode makes one model request per question and defaults to Gemini 3.5 Flash-Lite. Set `GEMINI_MODEL` if your key uses another model that supports function calling. The scored commands above continue to run offline. [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling)
+
+### Full-screen demo
+
+From this folder in Windows Terminal, install the optional UI and launch Chief.
+
+```powershell
+python -m pip install -r requirements-tui.txt
+python -B chief.py data/1000/shuttle --tui --offline
+```
+
+Omit `--offline` to use your Gemini key for intent detection. The demo starts with Mira at 08:52 IST. Ask “Should I move to the new gate?” and press **Ctrl+S** to send. Switch to 08:53 with **F6**, recall the same question with **Ctrl+R**, then send it again. Press **F7** to see the note disappear at 08:54. **F5** returns to 08:52.
+
+Use **Ctrl+L** to change riders, **Ctrl+T** to edit the clock, **F8** to toggle evidence, and **Ctrl+Q** to quit. Enter adds a line to the question, and Tab moves between controls. On narrow terminals, F8 switches between chat and evidence.
+
+Try “Is my pass still valid?”, “When does my bus leave?”, or “What’s my saved note?” Evidence lists the tool, source IDs, note eligibility, and checker result when there is a matching fixture. When Chief retrieves an eligible note, only the chat pane displays the text. The note display clears when you edit the rider or clock, or send another question.
+
+The interface uses Textual as an optional Python dependency. [Textual setup and Windows support](https://textual.textualize.io/getting_started/)
+
+### Interactive terminal demo
+
+```powershell
+python -B chief.py data/1000/shuttle --interactive
+```
+
+At the prompts, enter `mira.sen@tamarind.example` and `8:52`, then ask “Someone said my bus moved. Should I stay here?” Type `/time 8:53` and ask again. Try `/time 8:54` to see the note become null. Type `/time` by itself to show the active clock. Use `/login <email>` to switch riders and `/quit` to exit.
+
+Each shuttle lookup prints the Gemini tool call, Chief's reply, and the Python result with source IDs. When the login and timestamp match a supplied case, it also shows whether all four Python result groups match the local checker. The terminal hides personal note text in this mode so you can share the screen. The kit is loaded once per session. Add `--offline` to exercise the lookup and verification without calling Gemini.

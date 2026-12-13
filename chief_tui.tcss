@@ -1,0 +1,166 @@
+Screen {
+    background: #0d141b;
+    color: #e2edf5;
+}
+
+#banner {
+    align-vertical: middle;
+    height: 3;
+    background: #14212c;
+    padding: 0 2;
+}
+
+#brand {
+    width: 1fr;
+    color: #96dded;
+    text-style: bold;
+}
+
+#mode {
+    width: auto;
+    color: #fbdc89;
+    text-style: bold;
+}
+
+#session {
+    height: 5;
+    padding: 0 2;
+}
+
+#rider-field {
+    width: 1fr;
+    margin-right: 2;
+}
+
+#time-field {
+    width: 34;
+}
+
+.field-label {
+    color: #acc1cf;
+    padding: 0 1;
+}
+
+#session Input {
+    background: #17252f;
+    color: #e2edf5;
+    border: tall #365160;
+}
+
+#session Input:focus, #question:focus {
+    border: tall #82d7ee;
+}
+
+#workspace {
+    min-height: 6;
+    height: 1fr;
+    padding: 0 2;
+}
+
+#chat {
+    width: 1fr;
+}
+
+#transcript, #evidence {
+    background: #101c25;
+    border: round #365160;
+    padding: 1;
+}
+
+#transcript {
+    height: 1fr;
+    scrollbar-size-vertical: 1;
+}
+
+#transcript:focus, #evidence:focus {
+    border: round #82d7ee;
+}
+
+#evidence {
+    width: 36;
+    height: 1fr;
+    margin-left: 1;
+    scrollbar-size-vertical: 1;
+}
+
+.eyebrow {
+    color: #96dded;
+    text-style: bold;
+    padding-bottom: 1;
+}
+
+#composer {
+    align-vertical: middle;
+    height: 5;
+    margin-top: 1;
+}
+
+#question {
+    width: 1fr;
+    height: 5;
+    background: #17252f;
+    border: tall #365160;
+}
+
+#send {
+    min-width: 10;
+    margin-left: 1;
+}
+
+#status {
+    height: 1;
+    color: #acc1cf;
+    margin: 0 2;
+}
+
+Footer {
+    background: #14212c;
+}
+
+Screen.proof-hidden #evidence, Screen.compact #evidence {
+    display: none;
+}
+
+Screen.compact #session, Screen.compact #workspace, Screen.compact #banner {
+    padding: 0 1;
+}
+
+Screen.compact #time-field {
+    width: 16;
+}
+
+Screen.compact #rider-field {
+    margin-right: 1;
+}
+
+Screen.compact.proof-open #evidence {
+    display: block;
+    width: 1fr;
+    margin-left: 0;
+}
+
+Screen.compact.proof-open #chat {
+    display: none;
+}
+
+Screen.short #banner {
+    height: 1;
+}
+
+Screen.short #session {
+    height: 4;
+}
+
+Screen.short #composer, Screen.short #question {
+    height: 3;
+}
+
+Screen.short #transcript, Screen.short #evidence {
+    padding: 0 1;
+}
+#private-note {
+    height: auto;
+    max-height: 4;
+    padding: 0 1;
+    color: cyan;
+}
