@@ -32,3 +32,21 @@ python3 check.py shuttle 10000 rollout.jsonl
 Submit your code, `pilot.jsonl`, `rollout.jsonl` and a completed [submission note](SUBMISSION.md). Include one command that accepts a fresh folder of input files. The judges will run a changed case. Measure time and peak memory on the same machine at both sizes. Show the evidence behind one answer and how you handle a duplicate event.
 
 A terminal demo is fine. Simulate every action. Never send messages, place orders or create real reminders.
+
+## Optional Chief demo
+
+`chief.py` accepts a free-form rider question. Gemini receives the question and can request one local lookup, `get_my_shuttle`. Python binds that lookup to the organisation, login and clock from the demo session. It uses the same solver as the scored entry and formats the result locally. Ticket mail, dispatch records and notes from the dataset stay local. This terminal demo simulates a signed-in session using command-line options.
+
+From this folder, run the local lookup without an API key.
+
+```powershell
+python -B chief.py data/1000/shuttle --org TW --login mira.sen@tamarind.example --at 2026-12-14T08:54:00+05:30 --offline
+```
+
+For live intent detection, copy `.env.example` to `.env` if you don't already have one. Set `GEMINI_API_KEY` in `.env` and pass a question. Git ignores `.env`. You can also set the key in the current shell, which takes precedence over the file.
+
+```powershell
+python -B chief.py data/1000/shuttle --org TW --login mira.sen@tamarind.example --at 2026-12-14T08:54:00+05:30 "Someone said my bus moved. Should I stay here?"
+```
+
+Live mode makes one model request per question and defaults to Gemini 3.5 Flash-Lite. Set `GEMINI_MODEL` if your key uses another model that supports function calling. The scored commands above continue to run offline. [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling)
